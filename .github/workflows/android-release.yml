@@ -23,9 +23,12 @@ jobs:
           node-version: "22.22.0"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Set up required npm version
+        run: npm install --global npm@11.19.0
       - name: Build web frontend
         working-directory: frontend
         run: |
+          npm --version
           npm ci
           npm run build
       - name: Copy frontend into Android assets
