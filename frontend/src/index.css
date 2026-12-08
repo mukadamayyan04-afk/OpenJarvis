@@ -922,3 +922,10 @@
   .oj-mobile-nav-item span { line-height: 1.1; }
   .oj-settings-page { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
 }
+
+
+@media (max-width: 767px) {
+  .oj-layout-content {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
