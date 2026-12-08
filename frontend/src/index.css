@@ -754,3 +754,122 @@
   background: var(--color-accent);
   text-decoration: none;
 }
+
+
+/* OpenJarvis Android-first settings surface — visual layer only.
+   Existing React state, API calls, secure credential handling and controls remain authoritative. */
+.oj-settings-page {
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(0, 229, 255, 0.075), transparent 34%),
+    #060A14;
+  color: #F1F5F9;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.oj-settings-page > div {
+  width: 100%;
+  max-width: 46rem;
+}
+.oj-settings-page header h1 {
+  font-family: "SUSE", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #F1F5F9 !important;
+}
+.oj-settings-page header p {
+  max-width: 38rem;
+  line-height: 1.6;
+  color: #94A3B8 !important;
+}
+.oj-settings-page > div > .flex.flex-col.gap-4 {
+  gap: 1rem;
+}
+.oj-settings-page .rounded-xl.p-5 {
+  padding: 1rem;
+  border: 1px solid #1E3A5F !important;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(16, 26, 43, .96), rgba(11, 18, 32, .96)) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
+}
+.oj-settings-page .rounded-xl.p-5 > h3 {
+  margin-bottom: .85rem;
+  color: #F1F5F9 !important;
+  font-family: "SUSE", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+}
+.oj-settings-page .rounded-xl.p-5 .py-3 {
+  gap: .85rem;
+  min-height: 3.5rem;
+  border-color: #142640 !important;
+}
+.oj-settings-page .rounded-xl.p-5 .py-3:last-child {
+  border-bottom: 0 !important;
+}
+.oj-settings-page .rounded-xl.p-5 .py-3 > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.oj-settings-page .rounded-xl.p-5 .py-3 > div:last-child {
+  flex: 0 1 auto;
+  max-width: 58%;
+  display: flex;
+  justify-content: flex-end;
+}
+.oj-settings-page input:not([type="range"]):not([type="checkbox"]),
+.oj-settings-page select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  border-radius: 10px !important;
+  background: #0B1220 !important;
+  border: 1px solid #1E3A5F !important;
+  color: #E2F7FA !important;
+}
+.oj-settings-page input:focus-visible,
+.oj-settings-page select:focus-visible,
+.oj-settings-page button:focus-visible {
+  outline: 2px solid #00E5FF;
+  outline-offset: 2px;
+}
+.oj-settings-page button {
+  min-height: 2.5rem;
+}
+.oj-settings-page button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.oj-settings-page a {
+  color: #00D8F0;
+}
+.oj-settings-page code {
+  color: #9CF0FF;
+}
+.oj-settings-page .text-xs,
+.oj-settings-page .text-\[10px\] {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .oj-settings-page { padding-inline: 12px; }
+  .oj-settings-page .rounded-xl.p-5 { padding: 13px; }
+  .oj-settings-page .rounded-xl.p-5 .py-3 {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .oj-settings-page .rounded-xl.p-5 .py-3 > div:last-child {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .oj-settings-page input:not([type="range"]):not([type="checkbox"]),
+  .oj-settings-page select { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oj-settings-page *, .oj-settings-page *::before, .oj-settings-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
