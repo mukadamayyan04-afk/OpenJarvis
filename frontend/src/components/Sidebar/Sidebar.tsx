@@ -52,6 +52,14 @@ export function Sidebar() {
     navigate('/');
   };
 
+  const mobileNavItems = [
+    { path: '/dashboard', icon: BarChart3, label: 'Home' },
+    { path: '/', icon: MessageSquare, label: 'Chat' },
+    { path: '/agents', icon: Bot, label: 'Agents' },
+    { path: '/logs', icon: ScrollText, label: 'Activity' },
+    { path: '/settings', icon: Settings, label: 'Settings' },
+  ];
+
   const navItems = [
     { path: '/', icon: MessageSquare, label: 'Chat' },
     { path: '/dashboard', icon: BarChart3, label: 'Dashboard' },
@@ -230,6 +238,25 @@ export function Sidebar() {
           </nav>
         </div>
       </aside>
+
+      <nav className="oj-mobile-bottom-nav" aria-label="Primary navigation">
+        {mobileNavItems.map((item) => {
+          const isActive = location.pathname === item.path;
+          return (
+            <button
+              key={item.path}
+              type="button"
+              onClick={() => navigate(item.path)}
+              aria-label={item.label}
+              aria-current={isActive ? 'page' : undefined}
+              className={isActive ? 'oj-mobile-nav-item is-active' : 'oj-mobile-nav-item'}
+            >
+              <item.icon size={21} aria-hidden="true" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </>
   );
 }
