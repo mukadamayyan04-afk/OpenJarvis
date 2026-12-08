@@ -10,7 +10,7 @@ on:
       - ".github/workflows/android-release.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-release:
@@ -69,3 +69,14 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: OpenJarvis Android v1.0.0
+          body: |
+            Signed Android Release APK.
+            Install the APK directly on your Android device.
+          files: android/app/build/outputs/apk/release/app-release.apk
+          overwrite_files: true
+          make_latest: true
