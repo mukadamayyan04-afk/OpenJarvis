@@ -44,16 +44,15 @@ jobs:
       - name: Create temporary signing key
         run: |
           PASS="$(openssl rand -hex 24)"
-          echo "ANDROID_SIGNING_PASS=$PASS" >> "$GITHUB_ENV"
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/openjarvis-release.jks" -storepass "$PASS" -keypass "$PASS" -alias openjarvis -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=OpenJarvis, OU=Android, O=OpenJarvis, L=NA, S=NA, C=US"
+          STORE="$RUNNER_TEMP/openjarvis-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$STORE" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=openjarvis" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          keytool -genkeypair -v -keystore "$STORE" -storepass "$PASS" -keypass "$PASS" -alias openjarvis -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=OpenJarvis, OU=Android, O=OpenJarvis, L=NA, S=NA, C=US"
       - name: Assemble signed Release APK
         working-directory: android
         run: gradle --no-daemon :app:assembleRelease
-        env:
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/openjarvis-release.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ env.ANDROID_SIGNING_PASS }}
-          ANDROID_KEY_ALIAS: openjarvis
-          ANDROID_KEY_PASSWORD: ${{ env.ANDROID_SIGNING_PASS }}
       - name: Verify APK signature
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
