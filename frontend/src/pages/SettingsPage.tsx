@@ -456,7 +456,7 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-6 py-10">
+    <div className="oj-settings-page flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
       <div className="max-w-2xl mx-auto">
         <header className="mb-6">
           <div className="flex items-center justify-between gap-3">
