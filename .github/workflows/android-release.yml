@@ -1,0 +1,68 @@
+name: Android Release APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "frontend/**"
+      - ".github/workflows/android-release.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build web frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Copy frontend into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -R frontend/dist/. android/app/src/main/assets/www/
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Create temporary signing key
+        run: |
+          PASS="$(openssl rand -hex 24)"
+          echo "ANDROID_SIGNING_PASS=$PASS" >> "$GITHUB_ENV"
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/openjarvis-release.jks" -storepass "$PASS" -keypass "$PASS" -alias openjarvis -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=OpenJarvis, OU=Android, O=OpenJarvis, L=NA, S=NA, C=US"
+      - name: Assemble signed Release APK
+        working-directory: android
+        run: gradle --no-daemon :app:assembleRelease
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/openjarvis-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.ANDROID_SIGNING_PASS }}
+          ANDROID_KEY_ALIAS: openjarvis
+          ANDROID_KEY_PASSWORD: ${{ env.ANDROID_SIGNING_PASS }}
+      - name: Verify APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose "$APK"
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenJarvis-Android-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
